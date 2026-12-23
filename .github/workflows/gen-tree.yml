@@ -34,6 +34,12 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install /tmp/twrpdtgen-sprd
 
+      - name: 修补上游缺失模板（跳过 recovery.te 渲染）
+        run: |
+          F=$(python3 -c "import twrpdtgen,os;print(os.path.dirname(twrpdtgen.__file__))")/device_tree.py
+          sed -i 's/if self.sprd_profile.recovery_branch == "twrp-14.1":/if False:/' "$F"
+          grep -n "if False:" "$F"
+
       - name: 生成设备树
         run: |
           twrpdtgen vendor_boot_a.img -o output \
