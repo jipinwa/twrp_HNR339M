@@ -1,0 +1,54 @@
+name: Generate TWRP Device Tree
+on:
+  workflow_dispatch:
+    inputs:
+      codename:
+        description: '设备代号'
+        default: 'HNR339M'
+        required: true
+      manufacturer:
+        description: '厂商'
+        default: 'Hisense'
+        required: true
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (含 vendor_boot_a.img)
+        uses: actions/checkout@v4
+
+      - name: 合并 vendor_boot 分片
+        run: |
+          cat parts/vendor_boot_a.img.0* > vendor_boot_a.img
+          ls -l vendor_boot_a.img
+
+      - name: 安装依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cpio lz4 python3-pip device-tree-compiler
+
+      - name: 安装 twrpdtgen-sprd
+        run: |
+          git clone --depth 1 https://github.com/weikaizhi4/twrpdtgen-sprd.git /tmp/twrpdtgen-sprd
+          python3 -m pip install --upgrade pip
+          python3 -m pip install /tmp/twrpdtgen-sprd
+
+      - name: 生成设备树
+        run: |
+          twrpdtgen vendor_boot_a.img -o output \
+            --manufacturer "${{ github.event.inputs.manufacturer }}" \
+            --codename "${{ github.event.inputs.codename }}"
+
+      - name: 提交设备树
+        run: |
+          TREE=output/${{ github.event.inputs.manufacturer }}/${{ github.event.inputs.codename }}
+          echo "=== 树内容 ==="
+          find "$TREE" -type f | head -50
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor }}@users.noreply.github.com"
+          mkdir -p device/${{ github.event.inputs.manufacturer }}/${{ github.event.inputs.codename }}
+          cp -r "$TREE"/* device/${{ github.event.inputs.manufacturer }}/${{ github.event.inputs.codename }}/
+          git add device/
+          git commit -m "twrp device tree ${{ github.event.inputs.codename }}"
+          git push
