@@ -1,0 +1,126 @@
+#line 1 "device/sprd/sys_sepolicy/system_ext/private/service_contexts"
+# add for srmi
+srmi                                      u:object_r:srmi_service:s0
+vendor.unisoc.frameworks.srmi.ISrmiManager/default      u:object_r:fwk_srmi_service:s0
+#for led notification
+ledsrv                                    u:object_r:led_service:s0
+
+addon                                     u:object_r:addon_service:s0
+# add for power
+powerguru                                 u:object_r:powerguru_service:s0
+power_ex                                  u:object_r:power_ex_service:s0
+sprd_power                                u:object_r:power_ex_service:s0
+sunlight                                  u:object_r:power_ex_service:s0
+lld                                       u:object_r:power_ex_service:s0
+# add for ssense
+SceneRecognize                            u:object_r:ssense_service:s0
+sprdssense                                u:object_r:ssense_service:s0
+
+# add for ccsa
+security                                  u:object_r:security_service:s0
+connectionEx                              u:object_r:connectionEx_service:s0
+network_adapter                           u:object_r:networkadapter_service:s0
+# add for fm
+
+# add for tele
+iphonesubinfoEx                           u:object_r:radio_service:s0
+phone_ex                                  u:object_r:radio_service:s0
+ismsEx                                    u:object_r:radio_service:s0
+ims_ex                                    u:object_r:radio_service:s0
+ims_ut_ex                                 u:object_r:radio_service:s0
+ims_doze_manager                          u:object_r:radio_service:s0
+simphonebookEx                            u:object_r:radio_service:s0
+irit                                      u:object_r:radio_service:s0
+phone_dmyk                                u:object_r:radio_service:s0
+ions_ex                                   u:object_r:radio_service:s0
+
+#fow unisocai
+unisocai                                  u:object_r:unisoc_ai_service:s0
+
+# add for audioserviceex
+audio_ex                                  u:object_r:audio_ex_service:s0
+
+## add for UniWifiService
+uni_wifi                                  u:object_r:uni_wifi_service:s0
+
+#add for UniEvent
+unisoc_event                              u:object_r:unisoc_event_service:s0
+
+## add for remotedisplayService
+remotedisplay				u:object_r:remotedisplay_service:s0
+
+## add for UnisocProxyService
+unisoc_proxy                              u:object_r:unisoc_proxy_service:s0
+
+#for smartlink linkturbonative
+linkturbonative                           u:object_r:linkturbonative_service:s0
+SmartlinkSdkService                       u:object_r:smartlink_service:s0
+
+#for media fm
+fm                                        u:object_r:mediaserver_service:s0
+
+#for unipnp
+unipnp                                    u:object_r:unipnp_service:s0
+
+#for security ifaa
+ifaa                                      u:object_r:ifaa_service:s0
+
+#for unisocaiengine
+unisocaiengine                            u:object_r:unisocaiengine_service:s0
+
+#for silentreboot
+unisoc_silent_reboot      u:object_r:unisoc_silent_reboot_service:s0
+
+# Add UNISOC extended telephony services.
+uni_telephony                             u:object_r:radio_service:s0
+uni_phone                                 u:object_r:radio_service:s0
+uni_carrierconfig                         u:object_r:radio_service:s0
+uni_simphonebook                          u:object_r:radio_service:s0
+tele_test_service                         u:object_r:radio_service:s0
+isim_test_service                         u:object_r:radio_service:s0
+operator_name_test_service                u:object_r:radio_service:s0
+simrecords_test_service                   u:object_r:radio_service:s0
+subinfo_test_service                      u:object_r:radio_service:s0
+simfilecontent_test_service               u:object_r:radio_service:s0
+simfilelength_test_service                u:object_r:radio_service:s0
+simfilenotfound_test_service              u:object_r:radio_service:s0
+modemLog_test_service                     u:object_r:radio_service:s0
+ss_test_service                           u:object_r:radio_service:s0
+unidatanetwork_test_service               u:object_r:radio_service:s0
+
+# add for CTA feature
+cta_permission                            u:object_r:cta_permission_service:s0
+
+
+#line 1 "device/hisense/sepolicy/private/service_contexts"
+
+mobile_safe                                    u:object_r:mobilesafe_service:s0
+hxcommon                                       u:object_r:hxcommon_service:s0
+hxcommon.native                                u:object_r:hxcommon_native_service:s0
+SingleHand                                     u:object_r:singlehand_service:s0
+diagagent                                      u:object_r:diagagent_service:s0
+android.diagagent.IDiagRootAgentDaemon         u:object_r:diagagentd_service:s0
+factory_test                                   u:object_r:factorytest_service:s0
+android.factorytest.IFactoryTestDaemon         u:object_r:factorynatived_service:s0
+cache_backup                                   u:object_r:cachebackup_service:s0
+fpnavigation                                   u:object_r:fpnavigation_service:s0
+com.vzw.nfc.AidFilter                          u:object_r:nfc_service:s0
+com.broadcom.nfc.Factory                       u:object_r:nfc_service:s0
+app_lock                                       u:object_r:app_lock_service:s0
+vision_feature                                 u:object_r:vision_feature_service:s0
+tcb                                            u:object_r:tcb_service:s0
+mdmcom                                         u:object_r:mdmcom_service:s0
+ctemm                                          u:object_r:mdmcom_service:s0
+cm_mdm                                         u:object_r:mdmcom_service:s0
+cloudcomputermdm                               u:object_r:mdmcom_service:s0
+KexinManagerService                            u:object_r:kexin_service:s0
+dmr                                            u:object_r:dmr_service:s0
+dlscan                                         u:object_r:dlscan_service:s0
+
+#Police_log
+police_log                                     u:object_r:policelog_service:s0
+policelogclient                                u:object_r:policelogclient_service:s0
+
+# for remotecontrol
+android.security.remotecontrol                 u:object_r:remotecontrol_service:s0
+
