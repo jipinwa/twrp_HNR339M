@@ -39,9 +39,10 @@ TARGET_BOARD_PLATFORM := ums9621
 BOARD_USES_SPRD_HARDWARE := true
 
 TARGET_SCREEN_DENSITY := 240
-# Read from the stock DTB's sprd,generic-mipi-panel node.
-TARGET_SCREEN_WIDTH := 720
-TARGET_SCREEN_HEIGHT := 1600
+# Verified on device: wm size = 1200x2000, DRM card0-DSI-1 mode = 1200x2000,
+# kernel cmdline lcd_size=2000x1200 (lcd_hx83102e_hjr_mipi_hdplus).
+TARGET_SCREEN_WIDTH := 1200
+TARGET_SCREEN_HEIGHT := 2000
 
 # vendor_boot header fields from the stock image. The kernel remains in boot.img.
 TARGET_NO_KERNEL := true
@@ -68,7 +69,8 @@ BOARD_MKBOOTIMG_ARGS += --dtb $(TARGET_PREBUILT_DTB)
 BOARD_MKBOOTIMG_ARGS += --vendor_cmdline "$(BOARD_VENDOR_CMDLINE)"
 BOARD_BOOTCONFIG += \
     androidboot.hardware=E39 \
-    androidboot.dtbo_idx=0
+    androidboot.dtbo_idx=0 \
+    androidboot.selinux=permissive
 
 BOARD_RAMDISK_USE_LZ4 := true
 BOARD_VENDOR_RAMDISK_USE_LZ4 := true
@@ -169,6 +171,10 @@ TW_NO_FLASH_CURRENT_TWRP := true
 TW_DEVICE_VERSION := Hisense E39
 TW_INTERNAL_STORAGE_PATH := /data/media/0
 TW_DRM_LEGACY_MODESET := true
+# Confirmed on device: /sys/class/backlight/sprd_backlight/brightness (max 255).
+TW_BRIGHTNESS_PATH := "/sys/class/backlight/sprd_backlight/brightness"
+TW_MAX_BRIGHTNESS := 255
+TW_DEFAULT_BRIGHTNESS := 128
 
 # The stock Unisoc boot-control HAL is not part of the generated tree.
 TARGET_EXCLUDE_BOOTCTRL := true
