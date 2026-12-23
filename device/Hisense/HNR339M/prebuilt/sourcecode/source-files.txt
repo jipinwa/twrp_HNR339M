@@ -15,3 +15,4 @@ cts/tests/tests/os/assets/platform_releases.txt
 bootable/recovery/minuitwrp/libminuitwrp_defaults.go
 vendor/twrp/config/BoardConfigSoong.mk
 bootable/recovery/minuitwrp/events.cpp
+bootable/recovery/recovery_utils/battery_utils.cpp
