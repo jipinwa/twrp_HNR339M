@@ -1,4 +1,6 @@
 name: Generate TWRP Device Tree
+permissions:
+  contents: write
 on:
   workflow_dispatch:
     inputs:
